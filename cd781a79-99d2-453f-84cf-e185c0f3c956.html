@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UMKM Connect - Platform Penghubung UMKM dan Investor</title>
+    <meta name="description" content="Platform penghubung antara UMKM yang membutuhkan pendanaan dengan investor yang mencari peluang investasi">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#059669",
+                        accent: "#f59e0b",
+                        dark: "#1f2937",
+                        light: "#f9fafb"
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif']
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #059669 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-light min-h-screen">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                        <i class="fas fa-handshake text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-dark">UMKM<span class="text-primary">Connect</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" onclick="navigateTo('home')" class="text-dark hover:text-primary font-medium transition-colors">Beranda</a>
+                    <a href="#" onclick="navigateTo('umkm')" class="text-dark hover:text-primary font-medium transition-colors">UMKM</a>
+                    <a href="#" onclick="navigateTo('investor')" class="text-dark hover:text-primary font-medium transition-colors">Investor</a>
+                    <a href="#" onclick="navigateTo('laporan')" class="text-dark hover:text-primary font-medium transition-colors">Laporan</a>
+                    <a href="#" onclick="navigateTo('tentang')" class="text-dark hover:text-primary font-medium transition-colors">Tentang</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleLoginModal()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Masuk
+                    </button>
+                    <button onclick="toggleRegisterModal()" class="border-2 border-primary text-primary px-6 py-2 rounded-lg hover:bg-primary hover:text-white transition-colors font-medium">
+                        Daftar
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden text-dark text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden hidden mt-4 space-y-4">
+                <a href="#" onclick="navigateTo('home')" class="block text-dark hover:text-primary font-medium">Beranda</a>
+                <a href="#" onclick="navigateTo('umkm')" class="block text-dark hover:text-primary font-medium">UMKM</a>
+                <a href="#" onclick="navigateTo('investor')" class="block text-dark hover:text-primary font-medium">Investor</a>
+                <a href="#" onclick="navigateTo('laporan')" class="block text-dark hover:text-primary font-medium">Laporan</a>
+                <a href="#" onclick="navigateTo('tentang')" class="block text-dark hover:text-primary font-medium">Tentang</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="gradient-bg text-white py-20">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">Menghubungkan UMKM dengan Investor Potensial</h1>
+                    <p class="text-xl mb-8 opacity-90">Platform terpercaya untuk UMKM yang membutuhkan pendanaan dan investor yang mencari peluang bisnis menguntungkan</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="navigateTo('umkm')" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-lg">
+                            Saya UMKM Butuh Dana
+                        </button>
+                        <button onclick="navigateTo('investor')" class="bg-accent text-dark px-8 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition-colors text-lg">
+                            Saya Investor Cari Peluang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">Cara Kerja Platform</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-plus text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">1. Daftar & Verifikasi</h3>
+                        <p class="text-gray-600">UMKM dan investor mendaftar, melengkapi profil, dan melalui proses verifikasi</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-search-dollar text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">2. Temukan & Pilih</h3>
+                        <p class="text-gray-600">Investor mencari UMKM yang sesuai, UMKM mempresentasikan bisnis mereka</p>
+                    </div>
+                    <div class="text-center p-6">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">3. Investasi & Pantau</h3>
+                        <p class="text-gray-600">Investasi dilakukan, UMKM memberikan laporan bulanan, investor pantau perkembangan</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UMKM Section -->
+        <section id="umkm" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">UMKM yang Membutuhkan Pendanaan</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- UMKM Cards will be generated here -->
+                </div>
+                
+                <div class="text-center mt-12">
+                    <button onclick="loadMoreUMKM()" class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                        Lihat Lebih Banyak UMKM
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investor Benefits -->
+        <section id="investor" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">Keuntungan untuk Investor</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">Akses ke Peluang UMKM Berkualitas</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Diversifikasi portofolio investasi dengan UMKM potensial</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Transparansi penuh melalui laporan keuangan bulanan</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Kontrol atas pilihan investasi sesuai minat dan risiko</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-3"></i>
+                                <span>Return investasi yang kompetitif dengan risiko terukur</span>
+                            </li>
+                        </ul>
+                        
+                        <div class="mt-8">
+                            <button onclick="showInvestorRegistration()" class="bg-secondary text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold">
+                                Daftar sebagai Investor
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-8 rounded-xl">
+                        <h4 class="text-xl font-bold mb-6">Statistik Platform</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">UMKM Terdanai</span>
+                                    <span class="font-bold text-primary">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-primary h-3 rounded-full progress-bar" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Return Rata-rata Investor</span>
+                                    <span class="font-bold text-secondary">18%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-secondary h-3 rounded-full progress-bar" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Kepuasan Pengguna</span>
+                                    <span class="font-bold text-accent">94%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-accent h-3 rounded-full progress-bar" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monthly Reports Section -->
+        <section id="laporan" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-dark mb-12">Laporan Keuangan Bulanan</h2>
+                
+                <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold">Contoh Laporan UMKM "Kopi Nusantara"</h3>
+                        <span class="bg-primary text-white px-4 py-1 rounded-full text-sm">Bulan: November 2023</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Pendapatan</h4>
+                            <p class="text-2xl font-bold text-secondary">Rp 45.000.000</p>
+                            <p class="text-sm text-gray-600">+12% dari bulan sebelumnya</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">Keuntungan Bersih</h4>
+                            <p class="text-2xl font-bold text-secondary">Rp 15.000.000</p>
+                            <p class="text-sm text-gray-600">33% dari pendapatan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Distribusi Keuntungan untuk Investor</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span>Investor A (20% saham)</span>
+                                <span class="font-bold">Rp 3.000.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Investor B (15% saham)</span>
+                                <span class="font-bold">Rp 2.250.000</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Investor C (10% saham)</span>
+                                <span class="font-bold">Rp 1.500.000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="viewSampleReports()" class="text-primary hover:text-blue-700 font-semibold">
+                            <i class="fas fa-file-download mr-2"></i>Lihat Contoh Laporan Lengkap
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <p class="text-gray-600">Setiap UMKM wajib memberikan laporan keuangan bulanan yang transparan kepada investor</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-16 gradient-bg text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-6">Siap Memulai Perjalanan Investasi atau Mengembangkan UMKM?</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Bergabung dengan ribuan UMKM dan investor yang telah menemukan kemitraan yang saling menguntungkan</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="toggleRegisterModal('umkm')" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors text-lg">
+                        Daftar sebagai UMKM
+                    </button>
+                    <button onclick="toggleRegisterModal('investor')" class="bg-accent text-dark px-8 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition-colors text-lg">
+                        Daftar sebagai Investor
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 gradient-bg rounded-lg flex items-center justify-center">
+                            <i class="fas fa-handshake text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">UMKM<span class="text-primary">Connect</span></span>
+                    </div>
+                    <p class="text-gray-400">Platform penghubung terpercaya antara UMKM dan investor sejak 2020</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="navigateTo('home')" class="text-gray-400 hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#" onclick="navigateTo('umkm')" class="text-gray-400 hover:text-white transition-colors">UMKM</a></li>
+                        <li><a href="#" onclick="navigateTo('investor')" class="text-gray-400 hover:text-white transition-colors">Investor</a></li>
+                        <li><a href="#" onclick="navigateTo('laporan')" class="text-gray-400 hover:text-white transition-colors">Laporan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Syarat & Ketentuan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Bantuan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Kontak</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">info@umkmconnect.id</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">+62 812 3456 7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">Jakarta, Indonesia</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 UMKMConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-dark">Masuk ke Akun</h3>
+                <button onclick="toggleLoginModal()" class="text-gray-500 hover:text-dark text-2xl">&times;</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="email@contoh.com" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="••••••••" required>
+                </div>
+                
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember" class="mr-2">
+                        <label for="remember" class="text-gray-700">Ingat saya</label>
+                    </div>
+                    <a href="#" class="text-primary hover:text-blue-700">Lupa password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold mb-4">
+                    Masuk
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-gray-600">Belum punya akun? <button type="button" onclick="toggleRegisterModal()" class="text-primary hover:text-blue-700 font-semibold">Daftar di sini</button></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-md w-full p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-dark">Daftar Akun Baru</h3>
+                <button onclick="toggleRegisterModal()" class="text-gray-500 hover:text-dark text-2xl">&times;</button>
+            </div>
+            
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Jenis Akun</label>
+                    <div class="flex space-x-4">
+                        <button type="button" id="umkmBtn" class="flex-1 border-2 border-primary text-primary py-2 rounded-lg font-semibold">UMKM</button>
+                        <button type="button" id="investorBtn" class="flex-1 border-2 border-gray-300 text-gray-700 py-2 rounded-lg font-semibold">Investor</button>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Nama Lengkap</label>
+                    <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="Nama lengkap" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email</label>
+                    <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="email@contoh.com" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Password</label>
+                    <input type="password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" placeholder="••••••••" required>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="terms" class="mr-2" required>
+                        <label for="terms" class="text-gray-700">Saya menyetujui <a href="#" class="text-primary hover:text-blue-700">Syarat & Ketentuan</a></label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold">
+                    Daftar Sekarang
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Define data at the beginning
+        const umkmData = [
+            {
+                "id": 1,
+                "name": "Kopi Nusantara",
+                "category": "Kuliner & Minuman",
+                "location": "Bandung",
+                "fundingNeeded": 50000000,
+                "fundingProgress": 75,
+                "description": "Kedai kopi lokal dengan biji kopi pilihan dari berbagai daerah di Indonesia",
+                "monthlyReport": true,
+                "expectedReturn": 15
+            },
+            {
+                "id": 2,
+                "name": "Batik Modern",
+                "category": "Fashion",
+                "location": "Yogyakarta",
+                "fundingNeeded": 75000000,
+                "fundingProgress": 40,
+                "description": "Produksi batik dengan desain modern untuk pasar anak muda",
+                "monthlyReport": true,
+                "expectedReturn": 20
+            },
+            {
+                "id": 3,
+                "name": "Toko Online Kerajinan",
+                "category": "E-commerce",
+                "location": "Bali",
+                "fundingNeeded": 30000000,
+                "fundingProgress": 90,
+                "description": "Platform online untuk menjual kerajinan tangan lokal ke pasar internasional",
+                "monthlyReport": true,
+                "expectedReturn": 18
+            },
+            {
+                "id": 4,
+                "name": "Katering Sehat",
+                "category": "Kuliner",
+                "location": "Jakarta",
+                "fundingNeeded": 60000000,
+                "fundingProgress": 60,
+                "description": "Layanan katering makanan sehat untuk kantor dan acara khusus",
+                "monthlyReport": true,
+                "expectedReturn": 22
+            },
+            {
+                "id": 5,
+                "name": "Bengkel Motor Digital",
+                "category": "Otomotif",
+                "location": "Surabaya",
+                "fundingNeeded": 80000000,
+                "fundingProgress": 30,
+                "description": "Bengkel motor dengan sistem booking online dan layanan pickup-delivery",
+                "monthlyReport": true,
+                "expectedReturn": 25
+            },
+            {
+                "id": 6,
+                "name": "EduTech Startup",
+                "category": "Pendidikan",
+                "location": "Jakarta",
+                "fundingNeeded": 100000000,
+                "fundingProgress": 50,
+                "description": "Platform pembelajaran online untuk keterampilan digital",
+                "monthlyReport": true,
+                "expectedReturn": 30
+            }
+        ];
+
+        const investorBenefits = [
+            "Akses ke database UMKM terverifikasi",
+            "Laporan keuangan bulanan transparan",
+            "Diversifikasi portofolio investasi",
+            "Return investasi yang kompetitif",
+            "Support tim ahli UMKMConnect"
+        ];
+
+        // Navigation function
+        function navigateTo(section) {
+            event.preventDefault();
+            const element = document.getElementById(section);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        // Modal functions
+        function toggleLoginModal() {
+            const modal = document.getElementById("loginModal");
+            modal.classList.toggle("hidden");
+            modal.classList.toggle("flex");
+        }
+
+        function toggleRegisterModal(type = "") {
+            const modal = document.getElementById("registerModal");
+            modal.classList.toggle("hidden");
+            modal.classList.toggle("flex");
+            
+            if (type) {
+                const umkmBtn = document.getElementById("umkmBtn");
+                const investorBtn = document.getElementById("investorBtn");
+                
+                if (type === "umkm") {
+                    umkmBtn.classList.add("border-primary", "text-primary");
+                    umkmBtn.classList.remove("border-gray-300", "text-gray-700");
+                    investorBtn.classList.add("border-gray-300", "text-gray-700");
+                    investorBtn.classList.remove("border-primary", "text-primary");
+                } else {
+                    investorBtn.classList.add("border-primary", "text-primary");
+                    investorBtn.classList.remove("border-gray-300", "text-gray-700");
+                    umkmBtn.classList.add("border-gray-300", "text-gray-700");
+                    umkmBtn.classList.remove("border-primary", "text-primary");
+                }
+            }
+        }
+
+        // Generate UMKM cards
+        function generateUMKMCards() {
+            const container = document.querySelector("#umkm .grid");
+            if (!container) return;
+            
+            container.innerHTML = "";
+            
+            umkmData.forEach(umkm => {
+                const card = document.createElement("div");
+                card.className = "bg-white rounded-xl shadow-md overflow-hidden card-hover transition-transform duration-300";
+                card.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-1">${umkm.name}</h3>
+                                <div class="flex items-center text-gray-600">
+                                    <i class="fas fa-map-marker-alt mr-2"></i>
+                                    <span>${umkm.location}</span>
+                                </div>
+                            </div>
+                            <span class="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-sm">${umkm.category}</span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6">${umkm.description}</p>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Pendanaan Dibutuhkan</span>
+                                <span class="font-bold text-primary">Rp ${umkm.fundingNeeded.toLocaleString("id-ID")}</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-primary h-3 rounded-full progress-bar" style="width: ${umkm.fundingProgress}%"></div>
+                            </div>
+                            <div class="text-right text-sm text-gray-600 mt-1">${umkm.fundingProgress}% terkumpul</div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <div class="text-sm text-gray-600">Return yang Diharapkan</div>
+                                <div class="text-xl font-bold text-secondary">${umkm.expectedReturn}%</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-gray-600">Laporan Bulanan</div>
+                                <div class="text-lg font-semibold ${umkm.monthlyReport ? "text-green-600" : "text-red-600"}">
+                                    ${umkm.monthlyReport ? "✓ Tersedia" : "× Tidak"}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button onclick="viewUMKMDetail(${umkm.id})" class="flex-1 bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                Detail
+                            </button>
+                            <button onclick="investInUMKM(${umkm.id})" class="flex-1 border-2 border-primary text-primary py-2 rounded-lg hover:bg-primary hover:text-white transition-colors font-medium">
+                                Investasi
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Load more UMKM function
+        function loadMoreUMKM() {
+            alert("Fitur ini akan menampilkan lebih banyak UMKM yang tersedia. Dalam implementasi lengkap, ini akan mengambil data dari server.");
+        }
+
+        // View UMKM detail
+        function viewUMKMDetail(id) {
+            const umkm = umkmData.find(u => u.id === id);
+            if (umkm) {
+                alert(`Detail UMKM: ${umkm.name}\n\nLokasi: ${umkm.location}\nKategori: ${umkm.category}\n\nDeskripsi: ${umkm.description}\n\nPendanaan Dibutuhkan: Rp ${umkm.fundingNeeded.toLocaleString("id-ID")}\nProgress: ${umkm.fundingProgress}%\nReturn yang Diharapkan: ${umkm.expectedReturn}%\n\nLaporan Bulanan: ${umkm.monthlyReport ? "Tersedia" : "Tidak Tersedia"}`);
+            }
+        }
+
+        // Invest in UMKM
+        function investInUMKM(id) {
+            const umkm = umkmData.find(u => u.id === id);
+            if (umkm) {
+                toggleLoginModal();
+                setTimeout(() => {
+                    alert(`Untuk berinvestasi di ${umkm.name}, silakan login terlebih dahulu. Setelah login, Anda dapat mengisi formulir investasi dan memilih jumlah investasi.`);
+                }, 500);
+            }
+        }
+
+        // Show investor registration
+        function showInvestorRegistration() {
+            toggleRegisterModal("investor");
+        }
+
+        // View sample reports
+        function viewSampleReports() {
+            alert("Contoh laporan keuangan lengkap akan ditampilkan di sini. Laporan mencakup:\n\n1. Ringkasan Eksekutif\n2. Laporan Laba Rugi\n3. Laporan Arus Kas\n4. Neraca\n5. Analisis Performa\n6. Distribusi Keuntungan untuk Investor\n\nLaporan ini diupdate setiap bulan dan dapat diakses oleh investor yang berinvestasi di UMKM tersebut.");
+        }
+
+        // Mobile menu toggle
+        document.getElementById("mobileMenuBtn").addEventListener("click", function() {
+            const menu = document.getElementById("mobileMenu");
+            menu.classList.toggle("hidden");
+        });
+
+        // Register form type selection
+        document.getElementById("umkmBtn").addEventListener("click", function() {
+            this.classList.add("border-primary", "text-primary");
+            this.classList.remove("border-gray-300", "text-gray-700");
+            document.getElementById("investorBtn").classList.add("border-gray-300", "text-gray-700");
+            document.getElementById("investorBtn").classList.remove("border-primary", "text-primary");
+        });
+
+        document.getElementById("investorBtn").addEventListener("click", function() {
+            this.classList.add("border-primary", "text-primary");
+            this.classList.remove("border-gray-300", "text-gray-700");
+            document.getElementById("umkmBtn").classList.add("border-gray-300", "text-gray-700");
+            document.getElementById("umkmBtn").classList.remove("border-primary", "text-primary");
+        });
+
+        // Form submission handlers
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Login berhasil! Mengarahkan ke dashboard...");
+            toggleLoginModal();
+        });
+
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            alert("Pendaftaran berhasil! Silakan cek email untuk verifikasi akun.");
+            toggleRegisterModal();
+        });
+
+        // Initialize
+        document.addEventListener("DOMContentLoaded", function() {
+            generateUMKMCards();
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute("href");
+                    if (targetId !== "#") {
+                        const targetElement = document.querySelector(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: "smooth" });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
